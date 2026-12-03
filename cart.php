@@ -33,6 +33,18 @@ foreach ($cart as $id => $quantity) {
                 <li>
                     <?= h($row['product']['name']) ?>
                     <?= number_format($row['product']['price']) ?>円 × <?= (int) $row['quantity'] ?>個 ＝ <?= number_format($row['subtotal']) ?>円
+                    <form action="cart_update.php" method="post">
+    <input type="hidden" name="csrf_token" value="<?= h(csrf_token()) ?>">
+    <input type="hidden" name="id" value="<?= (int) $row['product']['id'] ?>">
+    <input type="number" name="quantity" value="<?= (int) $row['quantity'] ?>" min="1" max="99">
+    <button type="submit">個数を変える</button>
+</form>
+<form action="cart_delete.php" method="post">
+    <input type="hidden" name="csrf_token" value="<?= h(csrf_token()) ?>">
+    <input type="hidden" name="id" value="<?= (int) $row['product']['id'] ?>">
+    <button type="submit">削除</button>
+</form>
+
                 </li>
             <?php endforeach; ?>
         </ul>
