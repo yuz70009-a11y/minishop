@@ -49,6 +49,15 @@ foreach ($cart as $id => $quantity) {
             <?php endforeach; ?>
         </ul>
         <p>合計：<?= number_format($total) ?>円</p>
+                <?php if (isset($_SESSION['user_id'])): ?>
+            <form action="order.php" method="post">
+                <input type="hidden" name="csrf_token" value="<?= h(csrf_token()) ?>">
+                <button type="submit">注文を確定する</button>
+            </form>
+        <?php else: ?>
+            <p>注文するには <a href="login.php">ログイン</a> してください。</p>
+        <?php endif; ?>
+
     <?php endif; ?>
 </body>
 </html>
