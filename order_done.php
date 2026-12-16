@@ -15,6 +15,7 @@ $orderId = (int) ($_SESSION['last_order_id'] ?? 0);
     <h1>ご注文ありがとうございました</h1>
     <?php if ($orderId > 0): ?>
         <p>注文番号：<?= (int) $orderId ?></p>
+        <p><a href="order_detail.php?id=<?= (int) $orderId ?>">注文の内容を見る</a></p>
     <?php endif; ?>
     <p><a href="index.php">商品一覧へ戻る</a></p>
 </body>
