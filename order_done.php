@@ -20,3 +20,4 @@ $orderId = (int) ($_SESSION['last_order_id'] ?? 0);
     <p><a href="index.php">商品一覧へ戻る</a></p>
 </body>
 </html>
+ 
