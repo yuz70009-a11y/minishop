@@ -25,6 +25,9 @@ foreach ($cart as $id => $quantity) {
 <body>
     <?php require __DIR__ . '/nav.php'; ?>
     <h1>カート</h1>
+    <?php if (($_GET['error'] ?? '') === 'stock'): ?>
+        <p>在庫が足りない商品があるため、注文できませんでした。個数を減らしてください。</p>
+    <?php endif; ?>
     <?php if (!$rows): ?>
         <p>カートは空です。</p>
     <?php else: ?>

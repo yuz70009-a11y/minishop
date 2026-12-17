@@ -22,6 +22,15 @@ if (!$items) {
 }
 
 // ここから commit までを「全部成功」か「全部取り消し」にする（トランザクション）
+    $stock = $pdo->prepare('UPDATE products SET stock = stock - ? WHERE id = ? AND stock >= ?');
+    foreach ($items as $item) {
+        $stock->execute([$item['quantity'], $item['id'], $item['quantity']]);
+        if ($stock->rowCount() === 0) {
+            $pdo->rollBack();
+            header('Location: cart.php?error=stock');
+            exit;
+        }
+    }
 $pdo->beginTransaction();
 try {
        $stmt = $pdo->prepare('INSERT INTO orders (user_id, total) VALUES (?, ?)');
